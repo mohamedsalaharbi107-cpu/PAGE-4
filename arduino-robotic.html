@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino Robotics</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        /* Video Container - Responsive */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            background: #000;
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 8px;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .tips {
+            background: #e8f4fc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            margin: 1.5rem 0;
+        }
+        
+        .robot-icon {
+            text-align: center;
+            font-size: 4rem;
+            color: #3498db;
+            margin: 1rem 0;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Arduino Robotics</h1>
+        
+        <div class="robot-icon">
+            <i class="fas fa-robot"></i>
+        </div>
+        
+        <h2>Basics of Arduino in Robotics</h2>
+        <p>This video shows connecting a servo motor as an example of Actuators. Watch how the robot moves based on signals from the controller.</p>
+        
+        <!-- Responsive Video Container -->
+        <div class="video-container">
+            <video controls autoplay preload="auto">
+                <source src="videoplayback.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        
+        <div class="tips">
+            <h3>Tips:</h3>
+            <p>Use Arduino IDE for programming. Simple servo code example:</p>
+            <div class="code-block">
+                servo.attach(9);<br>
+                servo.write(90);
+            </div>
+        </div>
+        
+        <h2>How Arduino Works in Robotics</h2>
+        <p>Arduino serves as the brain of the robot, processing inputs from sensors and controlling actuators like motors and servos.</p>
+        
+        <h2>Common Components</h2>
+        <ul>
+            <li>Arduino Uno/Mega - The microcontroller</li>
+            <li>Servo Motors - For precise movement</li>
+            <li>DC Motors - For wheel movement</li>
+            <li>Motor Drivers - To control motor power</li>
+            <li>Various Sensors - Ultrasonic, IR, etc.</li>
+        </ul>
+    </div>
+
+    <script>
+        // Simple script to handle video loading
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.querySelector('video');
+            
+            // Show loading state
+            video.addEventListener('loadstart', function() {
+                console.log('Video is loading...');
+            });
+            
+            // Handle when video is ready to play
+            video.addEventListener('canplay', function() {
+                console.log('Video is ready to play');
+            });
+        });
+    </script>
+</body>
+</html>

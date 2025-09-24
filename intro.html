@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Robotics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            padding: 2rem;
+            animation: fadeIn 1s ease;
+        }
+        
+        /* Header Styles */
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        /* Content Styles */
+        .content-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: var(--light);
+            transition: var(--transition);
+        }
+        
+        .content-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* Robot Animation */
+        .robot-animation {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 4rem;
+            color: var(--secondary);
+        }
+        
+        /* Applications Grid */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .app-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .app-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        /* Key Concepts */
+        .concepts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .concept {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .concept:hover {
+            transform: scale(1.05);
+        }
+        
+        .concept h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .concept h3 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .concepts {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>Introduction to Robotics</h1>
+            <p class="subtitle">Exploring the world of intelligent machines</p>
+        </div>
+        
+        <div class="robot-animation">
+            <i class="fas fa-robot pulse"></i>
+        </div>
+        
+        <div class="content-section">
+            <h2>What is Robotics?</h2>
+            <p>Robotics is an interdisciplinary field that combines computer science, engineering, and artificial intelligence to design, build, and program machines capable of performing tasks traditionally carried out by humans.</p>
+            <p>Robots can be found in industries such as manufacturing, healthcare, space exploration, and even in our daily lives through personal assistants and smart devices.</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>The Goal of Robotics</h2>
+            <p>The main goal of robotics is to create systems that can sense their environment, make decisions, and act with a certain degree of autonomy. With rapid advances in technology, robotics is becoming one of the most exciting and impactful fields of the 21st century.</p>
+        </div>
+        
+        <div class="content-section">
+            <h2>Key Concepts in Robotics</h2>
+            <div class="concepts">
+                <div class="concept">
+                    <h3><i class="fas fa-microchip"></i> Autonomy</h3>
+                    <p>The ability of robots to perform tasks without human intervention.</p>
+                </div>
+                <div class="concept">
+                    <h3><i class="fas fa-sensor"></i> Sensing</h3>
+                    <p>How robots perceive and understand their environment.</p>
+                </div>
+                <div class="concept">
+                    <h3><i class="fas fa-cogs"></i> Actuation</h3>
+                    <p>How robots physically interact with the world around them.</p>
+                </div>
+                <div class="concept">
+                    <h3><i class="fas fa-code"></i> Programming</h3>
+                    <p>The instructions that dictate robot behavior and decision-making.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2>Robotics Applications</h2>
+            <div class="applications-grid">
+                <div class="app-card">
+                    <i class="fas fa-industry"></i>
+                    <h3>Manufacturing</h3>
+                    <p>Automated assembly lines and quality control</p>
+                </div>
+                <div class="app-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Healthcare</h3>
+                    <p>Surgical assistants and patient care robots</p>
+                </div>
+                <div class="app-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Space Exploration</h3>
+                    <p>Rovers and satellites for planetary research</p>
+                </div>
+                <div class="app-card">
+                    <i class="fas fa-home"></i>
+                    <h3>Daily Life</h3>
+                    <p>Smart home devices and personal assistants</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const contentSections = document.querySelectorAll('.content-section');
+            const appCards = document.querySelectorAll('.app-card');
+            const concepts = document.querySelectorAll('.concept');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Animate content sections
+            contentSections.forEach(section => {
+                section.style.opacity = 0;
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(section);
+            });
+            
+            // Animate application cards with delay
+            appCards.forEach((card, index) => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+            
+            // Animate concept cards with delay
+            concepts.forEach((concept, index) => {
+                concept.style.opacity = 0;
+                concept.style.transform = 'translateY(20px)';
+                concept.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                observer.observe(concept);
+            });
+            
+            // Make the robot icon interactive
+            const robotIcon = document.querySelector('.fa-robot');
+            robotIcon.addEventListener('click', function() {
+                this.classList.toggle('pulse');
+            });
+        });
+    </script>
+</body>
+</html>

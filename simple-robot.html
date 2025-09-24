@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Line-Following Robot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            padding: 2rem;
+            animation: fadeIn 1s ease;
+        }
+        
+        /* Header Styles */
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background: var(--light);
+            transition: var(--transition);
+        }
+        
+        .content-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* Parts List */
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .part-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .part-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .part-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Steps List */
+        .steps-list {
+            counter-reset: step-counter;
+            margin-left: 0;
+            padding-left: 0;
+        }
+        
+        .step-item {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+            padding-left: 70px;
+            transition: var(--transition);
+        }
+        
+        .step-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .step-item:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Code Block */
+        .code-container {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .copy-btn:hover {
+            background: var(--primary);
+        }
+        
+        /* Robot Simulation */
+        .simulation {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .robot {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        
+        .line {
+            width: 80%;
+            height: 5px;
+            background: black;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .control-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .control-btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes moveRobot {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(100px); }
+        }
+        
+        .moving {
+            animation: moveRobot 3s linear infinite;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .parts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-item {
+                padding-left: 60px;
+            }
+            
+            .step-item:before {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>Simple Line-Following Robot</h1>
+            <p class="subtitle">DIY Project Using Arduino</p>
+        </div>
+        
+        <div class="content-section">
+            <h2><i class="fas fa-robot"></i> Project Overview</h2>
+            <p>Build your own autonomous robot that can follow a black line on the ground. This project demonstrates fundamental robotics concepts including sensors, actuators, and control systems.</p>
+        </div>
+        
+        <div class="content-section">
+            <h2><i class="fas fa-tools"></i> Required Components</h2>
+            <p><strong>Parts needed (from Components.html):</strong></p>
+            <div class="parts-grid">
+                <div class="part-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>Arduino Uno</h3>
+                    <p>Controller</p>
+                </div>
+                <div class="part-card">
+                    <i class="fas fa-sensor"></i>
+                    <h3>IR Sensors</h3>
+                    <p>Detect the black line</p>
+                </div>
+                <div class="part-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>DC Motors with L298N Driver</h3>
+                    <p>Actuators</p>
+                </div>
+                <div class="part-card">
+                    <i class="fas fa-battery-full"></i>
+                    <h3>9V Battery</h3>
+                    <p>Power Supply</p>
+                </div>
+                <div class="part-card">
+                    <i class="fas fa-cube"></i>
+                    <h3>Robot Chassis with Wheels</h3>
+                    <p>Mechanical Structure</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2><i class="fas fa-cogs"></i> Building Steps</h2>
+            <ol class="steps-list">
+                <li class="step-item">Connect the IR sensors to pins 2 and 3 on the Arduino.</li>
+                <li class="step-item">Connect the motors via L298N to pins 9, 10, 11.</li>
+                <li class="step-item">Draw a black line on the ground and let the robot run!</li>
+            </ol>
+        </div>
+        
+        <div class="simulation">
+            <h2><i class="fas fa-play-circle"></i> Robot Simulation</h2>
+            <div class="line"></div>
+            <div class="robot" id="robot">🤖</div>
+            <div class="controls">
+                <button class="control-btn" onclick="startSimulation()">Start</button>
+                <button class="control-btn" onclick="stopSimulation()">Stop</button>
+                <button class="control-btn" onclick="resetSimulation()">Reset</button>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <h2><i class="fas fa-code"></i> Arduino Code</h2>
+            <p><strong>Copy this code to Arduino IDE:</strong></p>
+            <div class="code-container">
+                <button class="copy-btn" onclick="copyCode()">Copy Code</button>
+                <pre><code>
+int leftSensor = 2;
+int rightSensor = 3;
+int leftMotor = 9;
+int rightMotor = 10;
+
+void setup() {
+  pinMode(leftSensor, INPUT);
+  pinMode(rightSensor, INPUT);
+  pinMode(leftMotor, OUTPUT);
+  pinMode(rightMotor, OUTPUT);
+}
+
+void loop() {
+  int left = digitalRead(leftSensor);
+  int right = digitalRead(rightSensor);
+  
+  if (left == HIGH && right == HIGH) { // Line is in the center
+    analogWrite(leftMotor, 255);
+    analogWrite(rightMotor, 255);
+  } else if (left == LOW) { // Deviated to the left
+    analogWrite(leftMotor, 0);
+    analogWrite(rightMotor, 255);
+  } else if (right == LOW) { // Deviated to the right
+    analogWrite(leftMotor, 255);
+    analogWrite(rightMotor, 0);
+  }
+  delay(10);
+}
+                </code></pre>
+            </div>
+            <p>This code makes the robot follow the line: If the left sensor detects the line, it turns right, and vice versa.</p>
+        </div>
+    </div>
+
+    <script>
+        // Robot simulation
+        let simulationInterval;
+        
+        function startSimulation() {
+            const robot = document.getElementById('robot');
+            robot.classList.add('moving');
+        }
+        
+        function stopSimulation() {
+            const robot = document.getElementById('robot');
+            robot.classList.remove('moving');
+        }
+        
+        function resetSimulation() {
+            const robot = document.getElementById('robot');
+            robot.classList.remove('moving');
+            robot.style.transform = 'translateX(0)';
+        }
+        
+        // Copy code function
+        function copyCode() {
+            const code = document.querySelector('code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = 'Copied!';
+                setTimeout(() => {
+                    btn.textContent = 'Copy Code';
+                }, 2000);
+            });
+        }
+        
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const contentSections = document.querySelectorAll('.content-section');
+            const partCards = document.querySelectorAll('.part-card');
+            const stepItems = document.querySelectorAll('.step-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Animate content sections
+            contentSections.forEach(section => {
+                section.style.opacity = 0;
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(section);
+            });
+            
+            // Animate part cards with delay
+            partCards.forEach((card, index) => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+            
+            // Animate step items with delay
+            stepItems.forEach((item, index) => {
+                item.style.opacity = 0;
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = `opacity 0.5s ease ${index * 0.2}s, transform 0.5s ease ${index * 0.2}s`;
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>

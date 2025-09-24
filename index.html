@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robotics - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        /* Hamburger Menu Button (visible only on mobile) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        /* Main Layout */
+        main {
+            flex: 1;
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Sidebar Styles */
+        aside {
+            width: 250px;
+            background: #f0f0f0;
+            padding: 15px;
+            border-right: 2px solid #ccc;
+            min-height: calc(100vh - 80px);
+            transition: var(--transition);
+        }
+        
+        aside ul {
+            list-style: none;
+        }
+        
+        aside li {
+            margin-bottom: 10px;
+        }
+        
+        aside a {
+            display: block;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--text);
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        aside a:hover, aside a.active {
+            background-color: var(--secondary);
+            color: white;
+            padding-left: 25px;
+        }
+        
+        aside a::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+        
+        aside a:hover::before, aside a.active::before {
+            transform: scaleY(1);
+        }
+        
+        /* Content Area */
+        section {
+            flex: 1;
+            padding: 20px;
+            background: #fafafa;
+            min-height: calc(100vh - 80px);
+        }
+        
+        iframe {
+            width: 100%;
+            height: 500px;
+            border: 2px solid #333;
+            border-radius: 8px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        iframe:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .welcome-message {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .welcome-message h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .welcome-message p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .robot-icon {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin: 1rem 0;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            aside {
+                position: fixed;
+                top: 80px;
+                left: -250px;
+                height: calc(100vh - 80px);
+                z-index: 999;
+                box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            }
+            
+            aside.active {
+                left: 0;
+            }
+            
+            /* Overlay when sidebar is open */
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(0,0,0,0.5);
+                z-index: 998;
+            }
+            
+            .overlay.active {
+                display: block;
+            }
+            
+            section {
+                width: 100%;
+                padding: 15px;
+            }
+            
+            iframe {
+                height: 300px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        aside li {
+            animation: slideIn 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        aside li:nth-child(1) { animation-delay: 0.1s; }
+        aside li:nth-child(2) { animation-delay: 0.2s; }
+        aside li:nth-child(3) { animation-delay: 0.3s; }
+        aside li:nth-child(4) { animation-delay: 0.4s; }
+        aside li:nth-child(5) { animation-delay: 0.5s; }
+        aside li:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>Robotics</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <main>
+        <aside id="sidebar">
+            <ul>
+                <li><a href="intro.html" target="contentFrame" class="active">Intro to Robotics</a></li>
+                <li><a href="robotic.html" target="contentFrame">About Robotics</a></li>
+                <li><a href="arduino-robotic.html" target="contentFrame">Arduino Robotics</a></li>
+                <li><a href="Components.html" target="contentFrame">Robot Components</a></li>
+                <li><a href="simple-robot.html" target="contentFrame">Simple Robot</a></li>
+                <li><a href="future-robotics.html" target="contentFrame">Future of Robotics</a></li>
+            </ul>
+        </aside>
+        
+        <section>
+            <div class="welcome-message">
+                <h1>Welcome to Robotics Learning Platform</h1>
+                <div class="robot-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <p>Explore the fascinating world of robotics through our interactive learning platform.</p>
+                <p>Select a topic from the navigation menu to begin your journey into robotics technology.</p>
+            </div>
+            
+            <iframe src="intro.html" frameborder="0" name="contentFrame" id="contentFrame"></iframe>
+        </section>
+    </main>
+    
+    <footer>
+        <p>© 2025 - Robotics | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            const menuIcon = menuToggle.querySelector('i');
+            const iframe = document.getElementById('contentFrame');
+            
+            // Toggle sidebar on menu button click
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+                
+                // Change icon based on state
+                if (sidebar.classList.contains('active')) {
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-times');
+                } else {
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close sidebar when clicking on overlay
+            overlay.addEventListener('click', function() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            });
+            
+            // Navigation functionality
+            const links = document.querySelectorAll('aside a');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function() {
+                    // Only close on mobile
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.remove('active');
+                        overlay.classList.remove('active');
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                    
+                    // Set active class
+                    links.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Add loading effect to iframe
+                    iframe.style.opacity = '0.7';
+                    setTimeout(() => {
+                        iframe.style.opacity = '1';
+                    }, 500);
+                });
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                // If we resize to larger than mobile, ensure sidebar is visible
+                if (window.innerWidth > 768) {
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                    menuIcon.classList.remove('fa-times');
+                    menuIcon.classList.add('fa-bars');
+                }
+            });
+            
+            // Animation for iframe
+            iframe.style.opacity = '0';
+            iframe.style.transform = 'translateY(20px)';
+            iframe.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            
+            setTimeout(() => {
+                iframe.style.opacity = '1';
+                iframe.style.transform = 'translateY(0)';
+            }, 500);
+        });
+    </script>
+</body>
+</html>

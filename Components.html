@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Components of a Robot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            padding: 2rem;
+            animation: fadeIn 1s ease;
+        }
+        
+        /* Header Styles */
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        /* Quiz Styles */
+        .quiz-container {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .quiz-options {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.correct {
+            background: rgba(46, 204, 113, 0.7);
+        }
+        
+        .quiz-option.incorrect {
+            background: rgba(231, 76, 60, 0.7);
+        }
+        
+        .quiz-result {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .next-btn {
+            display: block;
+            margin: 1.5rem auto 0;
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .next-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* Components Grid */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .component-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .component-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .component-number {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .component-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .component-card ul {
+            margin-left: 1rem;
+        }
+        
+        .component-card li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .component-card li:before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .components-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1>Components of a Robot</h1>
+            <p class="subtitle">Understanding the building blocks of robotic systems</p>
+        </div>
+        
+        <div class="quiz-container">
+            <div id="quiz">
+                <!-- Quiz will be inserted here by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="components-grid">
+            <div class="component-card">
+                <h3><span class="component-number">1</span> Sensors</h3>
+                <p>Allow the robot to "see" or "sense" its environment.</p>
+                <ul>
+                    <li>Touch sensors</li>
+                    <li>Temperature sensors</li>
+                    <li>Light sensors</li>
+                    <li>Ultrasonic distance sensors</li>
+                </ul>
+            </div>
+            
+            <div class="component-card">
+                <h3><span class="component-number">2</span> Actuators</h3>
+                <p>Devices that make the robot move or perform actions.</p>
+                <ul>
+                    <li>Electric motors</li>
+                    <li>Servo motors</li>
+                    <li>Stepper motors</li>
+                </ul>
+            </div>
+            
+            <div class="component-card">
+                <h3><span class="component-number">3</span> Controller / Microcontroller</h3>
+                <p>The "brain" of the robot. Processes sensor data and sends commands to actuators.</p>
+                <ul>
+                    <li>Arduino</li>
+                    <li>Raspberry Pi</li>
+                    <li>ESP32</li>
+                </ul>
+            </div>
+            
+            <div class="component-card">
+                <h3><span class="component-number">4</span> Power Supply</h3>
+                <p>Provides energy for the robot to operate.</p>
+                <ul>
+                    <li>Li-ion batteries</li>
+                    <li>AA batteries</li>
+                    <li>Direct power sources</li>
+                </ul>
+            </div>
+            
+            <div class="component-card">
+                <h3><span class="component-number">5</span> Mechanical Structure</h3>
+                <p>The frame or body that holds the components and gives shape to the robot.</p>
+                <ul>
+                    <li>Chassis</li>
+                    <li>Arms</li>
+                    <li>Wheels</li>
+                    <li>Joints</li>
+                </ul>
+            </div>
+            
+            <div class="component-card">
+                <h3><span class="component-number">6</span> Communication Modules</h3>
+                <p>Enable the robot to communicate with humans or other robots.</p>
+                <ul>
+                    <li>Wi-Fi</li>
+                    <li>Bluetooth</li>
+                    <li>Zigbee</li>
+                    <li>RF modules</li>
+                </ul>
+            </div>
+            
+            <div class="component-card">
+                <h3><span class="component-number">7</span> Software / Programming</h3>
+                <p>The code that allows the robot to perform tasks.</p>
+                <ul>
+                    <li>Arduino IDE programs</li>
+                    <li>Python</li>
+                    <li>ROS (Robot Operating System)</li>
+                </ul>
+            </div>
+            
+            <div class="component-card">
+                <h3><span class="component-number">8</span> End Effectors</h3>
+                <p>Tools the robot uses to complete tasks.</p>
+                <ul>
+                    <li>Grippers</li>
+                    <li>Welding tools</li>
+                    <li>Cutters</li>
+                    <li>Vacuum brushes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz questions based on Components.html
+        const questions = [
+            {
+                question: "What is the 'brain' of the robot?",
+                options: ["Sensors", "Motors", "Controller / Microcontroller", "Battery"],
+                correct: 2
+            },
+            {
+                question: "What are examples of sensors?",
+                options: ["Electric motors", "Touch sensors, temperature sensors", "Robot frame", "Software"],
+                correct: 1
+            },
+            {
+                question: "What is the role of motors (Actuators)?",
+                options: ["Make the robot move", "Provide power", "Connect to the internet", "Programming"],
+                correct: 0
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let quizCompleted = false;
+
+        // Function to show question
+        function showQuestion() {
+            const quizDiv = document.getElementById('quiz');
+            if (currentQuestion < questions.length) {
+                quizDiv.innerHTML = `
+                    <div class="quiz-question">${questions[currentQuestion].question}</div>
+                    <div class="quiz-options">
+                        ${questions[currentQuestion].options.map((opt, index) => 
+                            `<div class="quiz-option" onclick="checkAnswer(${index})">${opt}</div>`
+                        ).join('')}
+                    </div>
+                    <div class="quiz-result" id="result"></div>
+                `;
+            } else {
+                quizCompleted = true;
+                quizDiv.innerHTML = `
+                    <div class="quiz-question">Quiz Completed!</div>
+                    <div class="quiz-result">Your score: ${score}/${questions.length}</div>
+                    <button class="next-btn" onclick="restartQuiz()">Restart Quiz</button>
+                `;
+            }
+        }
+
+        // Check answer function
+        function checkAnswer(selected) {
+            if (quizCompleted) return;
+            
+            const options = document.querySelectorAll('.quiz-option');
+            const resultDiv = document.getElementById('result');
+            const correctIndex = questions[currentQuestion].correct;
+            
+            // Disable all options
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Highlight selected answer
+            if (selected === correctIndex) {
+                options[selected].classList.add('correct');
+                score++;
+                resultDiv.innerHTML = 'Correct!';
+                resultDiv.style.color = '#2ecc71';
+            } else {
+                options[selected].classList.add('incorrect');
+                options[correctIndex].classList.add('correct');
+                resultDiv.innerHTML = `Incorrect! The correct answer is: ${questions[currentQuestion].options[correctIndex]}`;
+                resultDiv.style.color = '#e74c3c';
+            }
+            
+            // Show next button
+            resultDiv.innerHTML += `<button class="next-btn" onclick="nextQuestion()">Next Question</button>`;
+        }
+
+        // Next question function
+        function nextQuestion() {
+            currentQuestion++;
+            showQuestion();
+        }
+
+        // Restart quiz function
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            quizCompleted = false;
+            showQuestion();
+        }
+
+        // Start the quiz when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            showQuestion();
+            
+            // Animation for component cards
+            const componentCards = document.querySelectorAll('.component-card');
+            componentCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 500 + (index * 100));
+            });
+        });
+    </script>
+</body>
+</html>
